@@ -91,13 +91,13 @@ table.kv tr:first-child th,table.kv tr:first-child td{border-top:0}table.kv th{w
 @media(prefers-color-scheme:dark){.land{fill:#2C2822;stroke:#3C372F}}
 .bub{fill:var(--o);fill-opacity:.82;stroke:#fff;stroke-width:1.5;cursor:pointer;transition:fill-opacity .2s}.bub:hover,.bub:focus{fill-opacity:1;outline:none}.bub.on{stroke:var(--ink);stroke-width:2.5}
 .bub.wait{fill:#9B948A}.lbl{font:700 13px "Noto Sans KR",sans-serif;fill:var(--ink);pointer-events:none}.lbl.s{font-weight:400;font-size:11px;fill:var(--sub)}
-.legend{align-self:end;font-size:13px;color:var(--sub);padding:8px}.legend b{color:var(--ink)}
+.legend{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:20px;font-size:13px;color:var(--sub);padding:8px 8px 8px 24px;border-left:1px solid var(--line)}.rk h3{font-size:15px;color:var(--ink);margin-bottom:14px}.rk ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}.rk li{display:grid;grid-template-columns:22px 1fr auto;gap:4px 10px;align-items:baseline}.rk li span{font-weight:900;color:var(--sub)}.rk li b{color:var(--ink);font-size:15px}.rk li em{font-style:normal;font-weight:900;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}.rk li i{grid-column:2/4;display:block;height:6px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}.rk li i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--o);border-radius:6px}.rk li small{grid-column:2/4;font-size:12px}.legend b{color:var(--ink)}
 .rg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px;background:var(--card)}
 .rg button{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 18px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:block}
 .rg button:hover,.rg button:focus-visible{background:var(--soft)}
 .rg .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.rg .t b{font-size:16px;color:var(--ink)}.rg .t strong{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
 .rg small{display:block;color:var(--sub);font-size:12px;margin:2px 0 10px}.rg .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.rg .bar i{display:block;height:100%;background:currentColor;width:0;transition:width 1s ease}
-@media(max-width:900px){.mapbox{grid-template-columns:1fr}.rg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.mapbox{grid-template-columns:1fr}.legend{border-left:0;border-top:1px solid var(--line);padding:20px 8px 8px}.rg{grid-template-columns:repeat(2,1fr)}}
 </style>
 <section class="blk" id="sec-where"><div class="wrap"><div class="sh2"><div class="kicker">WHERE</div><h2>7개 지역, 한눈에 확인합니다.</h2><p>월드비전은 2026년 9월부터 7개 지역에서 Global 6K for Water 캠페인을 진행했고, 총 10,877명에게 풀무원샘물 19,000병이 전달되었습니다.</p></div>
 <div class="mapbox"><svg id="map" viewBox="0 0 470 520" role="img" aria-label="대한민국 지도 위에 표시한 지역대회별 생수 배분 수량"></svg><div class="legend"><p><b>MARKER SIZE · 생수 배분 수량</b></p><p style="margin-top:6px">1,000병 → 6,000병</p></div></div>
@@ -171,6 +171,7 @@ s.innerHTML=h;s.querySelectorAll('.bub').forEach(b=>{const go=()=>pick(b.dataset
 // grid
 $('#rg').innerHTML=R.map((r,i)=>`<button data-k="${r.k}" style="color:${COL[i%3]}"><div class="t"><b>${r.t}</b><strong>${fmt(r.q)}<small style="display:inline;margin:0 0 0 2px;font-size:12px">병</small></strong></div><small>${r.d} · ${fmt(r.p)}명</small><div class="bar"><i data-w="${r.q/6000*100}"></i></div></button>`).join('');
 document.querySelectorAll('#rg button').forEach(b=>b.onclick=()=>pick(b.dataset.k,true));
+const lg=document.querySelector('.legend');if(lg){const top=[...R].sort((a,b)=>b.q-a.q);lg.insertAdjacentHTML('afterbegin','<div class="rk"><h3>지역별 생수 배분 수량</h3><ol>'+top.map((r,i)=>`<li><span>${i+1}</span><b>${r.t}</b><em>${fmt(r.q)}병</em><i style="--w:${r.q/6000*100}%"></i><small>${r.d} · ${fmt(r.p)}명 참여</small></li>`).join('')+'</ol></div>')}
 // tabs
 $('#tabs').innerHTML=R.map(r=>`<button role="tab" data-k="${r.k}" aria-selected="false">${r.n}</button>`).join('');
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>pick(b.dataset.k,false));
